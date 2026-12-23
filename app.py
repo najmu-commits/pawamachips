@@ -1,3 +1,4 @@
+
 import os
 from flask import Flask, render_template, jsonify
 from config import Config
@@ -5,25 +6,27 @@ from database import close_db, init_db, get_direct_db_connection
 from seed_data import seed_database
 from routes import main_bp, admin_bp, api_bp
 
+
 def create_app(config_class=Config):
     """Factory to create and configure the Flask application."""
+
     app = Flask(__name__)
     app.config.from_object(config_class)
 
     # Ensure required directories exist
-   if os.environ.get("VERCEL"):
-    BASE_DIR = "/tmp/pawamachips"
-else:
-    BASE_DIR = app.root_path
+    if os.environ.get("VERCEL"):
+        BASE_DIR = "/tmp/pawamachips"
+    else:
+        BASE_DIR = app.root_path
 
-INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
-UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
+    INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+    UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 
-os.makedirs(INSTANCE_DIR, exist_ok=True)
-os.makedirs(UPLOAD_DIR, exist_ok=True)
+    os.makedirs(INSTANCE_DIR, exist_ok=True)
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-app.instance_path = INSTANCE_DIR
-app.config["UPLOAD_FOLDER"] = UPLOAD_DIR
+    app.instance_path = INSTANCE_DIR
+    app.config["UPLOAD_FOLDER"] = UPLOAD_DIR
 
     # Register database teardown
     app.teardown_appcontext(close_db)
@@ -74,7 +77,9 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_DIR
 
     return app
 
+
 app = create_app()
+
 
 if __name__ == "__main__":
     print("=" * 60)
@@ -83,4 +88,5 @@ if __name__ == "__main__":
     print("  Admin Portal: http://127.0.0.1:5000/admin")
     print("  Default Admin Login: admin / admin123")
     print("=" * 60)
+
     app.run(host="0.0.0.0", port=5000, debug=True)
