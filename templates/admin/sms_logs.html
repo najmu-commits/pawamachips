@@ -1,0 +1,84 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}SMS Notifications Log - PAWA MACHIPS Admin{% endblock %}
+{% block page_title %}Automated SMS Dispatches{% endblock %}
+{% block page_subtitle %}Audit log of all SMS messages dispatched to customer mobile numbers{% endblock %}
+
+{% block content %}
+
+<div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <span class="badge badge-completed" style="font-size: 0.85rem;">Active SMS Service</span>
+    <span style="font-size: 0.85rem; color: var(--admin-muted); margin-left: 0.5rem;">
+      Gateway: <strong>Beem Africa / Direct Mobile Dispatcher</strong>
+    </span>
+  </div>
+  <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline btn-sm">&larr; Back to Dashboard</a>
+</div>
+
+<div class="admin-table-card">
+  <div class="admin-card-header">
+    <h3 class="admin-card-title">Recent Outgoing SMS Logs ({{ logs|length }})</h3>
+  </div>
+
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Recipient Phone</th>
+          <th>Related Order</th>
+          <th>Message Body</th>
+          <th>Provider</th>
+          <th>Delivery Status</th>
+          <th>Date &amp; Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if logs|length == 0 %}
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 3rem; color: var(--admin-muted);">
+              No SMS messages dispatched yet. When a customer places an order or status changes, messages appear here.
+            </td>
+          </tr>
+        {% else %}
+          {% for log in logs %}
+            <tr>
+              <td>#{{ log.id }}</td>
+              <td>
+                <strong style="color: var(--primary-hover);">{{ log.recipient_phone }}</strong>
+              </td>
+              <td>
+                {% if log.order_number %}
+                  <a href="{{ url_for('admin.order_detail', order_id=log.order_id) }}" style="font-family: monospace; font-weight: 700;">
+                    {{ log.order_number }}
+                  </a>
+                {% elif log.order_id %}
+                  <a href="{{ url_for('admin.order_detail', order_id=log.order_id) }}">
+                    Order #{{ log.order_id }}
+                  </a>
+                {% else %}
+                  <span style="color: var(--admin-muted);">General</span>
+                {% endif %}
+              </td>
+              <td style="max-width: 320px; font-size: 0.85rem; line-height: 1.5;">
+                {{ log.message }}
+              </td>
+              <td>
+                <span class="badge badge-default">{{ log.provider }}</span>
+              </td>
+              <td>
+                <span class="badge badge-completed">{{ log.status }}</span>
+              </td>
+              <td style="font-size: 0.8rem; color: var(--admin-muted); white-space: nowrap;">
+                {{ log.created_at }}
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

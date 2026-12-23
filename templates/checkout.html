@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - PAWA MACHIPS Delivery{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title">Delivery &amp; Checkout</h1>
+    <p class="page-subtitle">Weka eneo la kupokea oda yako, chagua njia ya malipo, na uthibitishe oda yako.</p>
+  </div>
+</div>
+
+<div class="container" style="padding: 2.5rem 1.5rem 5rem 1.5rem;">
+  <!-- Error Alert Container -->
+  <div id="checkout-error-alert" class="alert alert-danger" style="display: none; margin-bottom: 2rem;"></div>
+
+  <div class="cart-layout">
+    <!-- Customer & Delivery Form -->
+    <div class="cart-card">
+      <h2 style="font-size: 1.4rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+         Step 1: Customer &amp; Delivery Details
+      </h2>
+
+      <form id="checkout-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="customer_name">Jina Kamili <span class="required">*</span></label>
+          <input
+            type="text"
+            id="customer_name"
+            class="form-control"
+            placeholder="e.g. Rashid Ali or Neema Mwamba"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customer_phone">Namba ya Simu (Tanzania) <span class="required">*</span></label>
+          <input
+            type="tel"
+            id="customer_phone"
+            class="form-control"
+            placeholder="e.g. 0712345678 or +255754123456"
+            required>
+          <div class="form-help">Tutakutumia ujumbe mfupi wa SMS na taarifa za live za uwasilishaji kwa namba hii.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customer_address">Anwani ya Eneo la Kupokea Oda / Barabara / Mahali Maarufu <span class="required">*</span></label>
+          <textarea
+            id="customer_address"
+            class="form-control"
+            rows="3"
+            placeholder="e.g. Ubungo Maji, Near Mlimani City Gate 2, Nyumba No. 45"
+            required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customer_email">Email Address <span style="font-weight: normal; color: var(--text-muted);">(Optional)</span></label>
+          <input
+            type="email"
+            id="customer_email"
+            class="form-control"
+            placeholder="e.g. pawa@gmail.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="order_notes">Maelezo ya Oda / Maagizo kwa Mpishi <span style="font-weight: normal; color: var(--text-muted);">(Optional)</span></label>
+          <textarea
+            id="order_notes"
+            class="form-control"
+            rows="2"
+            placeholder="e.g. Weka pilipili pembeni, usichome kuku sana, soda iwe baridi sana..."></textarea>
+        </div>
+
+        <!-- Step 2: Payment Method Selection -->
+        <div style="margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+          <h2 style="font-size: 1.4rem; margin-bottom: 0.5rem;">
+             Step 2: Chagua njia ya malipo
+          </h2>
+          <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Chagua ni jinsi gani ungependa kulipia chakula chako:
+          </p>
+
+          <div class="payment-options-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
+            <label class="payment-option-card selected" data-method="M-Pesa">
+              <input type="radio" name="payment_method" value="M-Pesa" checked style="display: none;">
+              <div style="font-size: 1.3rem;">📱</div>
+              <strong style="font-size: 0.9rem;">M-Pesa</strong>
+              <span style="font-size: 0.75rem; color: #16A34A;">Vodacom</span>
+            </label>
+
+            <label class="payment-option-card" data-method="Tigo Pesa">
+              <input type="radio" name="payment_method" value="Tigo Pesa" style="display: none;">
+              <div style="font-size: 1.3rem;">📲</div>
+              <strong style="font-size: 0.9rem;">Tigo Pesa</strong>
+              <span style="font-size: 0.75rem; color: #2563EB;">Mixx by Yas</span>
+            </label>
+
+            <label class="payment-option-card" data-method="Airtel Money">
+              <input type="radio" name="payment_method" value="Airtel Money" style="display: none;">
+              <div style="font-size: 1.3rem;">📶</div>
+              <strong style="font-size: 0.9rem;">Airtel Money</strong>
+              <span style="font-size: 0.75rem; color: #DC2626;">Airtel TZ</span>
+            </label>
+
+            <label class="payment-option-card" data-method="Card">
+              <input type="radio" name="payment_method" value="Card" style="display: none;">
+              <div style="font-size: 1.3rem;">💳</div>
+              <strong style="font-size: 0.9rem;">Card</strong>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Visa/Mastercard</span>
+            </label>
+
+            <label class="payment-option-card" data-method="Cash">
+              <input type="radio" name="payment_method" value="Cash" style="display: none;">
+              <div style="font-size: 1.3rem;">💵</div>
+              <strong style="font-size: 0.9rem;">Cash</strong>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">On Delivery</span>
+            </label>
+          </div>
+
+          <!-- Dynamic Payment Details Box -->
+          <div id="payment-details-box" style="background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
+            <!-- Mobile Money View -->
+            <div id="momo-view">
+              <div style="font-weight: 700; margin-bottom: 0.35rem; color: var(--dark);">
+                <span id="momo-provider-name">Vodacom M-Pesa</span> Online Payment
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Ujumbe wa kukuomba uthibitishe malipo (push notification/prompt) utatumwa kwenye simu yako. Weka PIN yako ili kukamilisha muamala
+              </p>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-size: 0.85rem;" for="payment_phone">Namba ya Simu ya Malipo:</label>
+                <input
+                  type="tel"
+                  id="payment_phone"
+                  class="form-control"
+                  placeholder="e.g. 07XXXXXXXX">
+                <div class="form-help">Itatumia namba ya simu ya utoaji huduma kama haitaweka namba nyingine</div>
+              </div>
+            </div>
+
+            <!-- Card View -->
+            <div id="card-view" style="display: none;">
+              <div style="font-weight: 700; margin-bottom: 0.5rem;">Kadi ya Malipo</div>
+              <div class="form-group">
+                <label class="form-label" style="font-size: 0.85rem;">Namba ya Kadi:</label>
+                <input type="text" id="card_number" class="form-control" placeholder="4111 2222 3333 4444" maxlength="19">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" style="font-size: 0.85rem;">Mwisho wa Matumizi (MM/YY):</label>
+                  <input type="text" id="card_expiry" class="form-control" placeholder="12/28" maxlength="5">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" style="font-size: 0.85rem;">CVV:</label>
+                  <input type="password" id="card_cvv" class="form-control" placeholder="123" maxlength="4">
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash View -->
+            <div id="cash-view" style="display: none;">
+              <div style="font-weight: 700; color: #166534; margin-bottom: 0.25rem;">Malipo Baada ya Kupokea</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+                Lipa kwa pesa taslimu au mobile money moja kwa moja kwa mtoa huduma anayekuletea chakula chako moto.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <button type="submit" id="place-order-btn" class="btn btn-secondary btn-block" style="padding: 1.1rem; font-size: 1.15rem; font-weight: 800;">
+             Lipa na weka Oda Sasa
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Live Order Breakdown Summary -->
+    <div>
+      <div class="summary-box">
+        <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+           Angalia Vyakula Ulivyochagua
+        </h3>
+
+        <!-- Dynamic list of items from Cart -->
+        <div id="checkout-items-list">
+          <p class="text-muted">Loading your selected meals...</p>
+        </div>
+
+        <div style="margin-top: 1.5rem; border-top: 2px dashed var(--border); padding-top: 1rem;">
+          <div class="summary-row">
+            <span>Chakula kinatoka Mpapura:</span>
+            <span style="color: var(--success); font-weight: 700;">BURE</span>
+          </div>
+          <div class="summary-row total" style="margin-top: 0.5rem; padding-top: 0.5rem; border: none;">
+            <span>Jumla ya Malipo:</span>
+            <span class="text-secondary" id="checkout-total-amount">TSh 0</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; background: #F0FDF4; border: 1px solid #BBF7D0; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; color: #166534;">
+          <strong>Uthibitisho wa Malipo ya SMS:</strong> Baada ya kubonyeza weka oda, utapokea ujumbe mfupi wa uthibitisho mara moja kwenu.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.payment-option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 0.5rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.payment-option-card:hover {
+  border-color: var(--primary);
+  background: #FFFBEB;
+}
+.payment-option-card.selected {
+  border-color: var(--secondary);
+  background: #FEF2F2;
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+}
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+{% endblock %}

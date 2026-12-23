@@ -1,0 +1,135 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Order Management - PAWA MACHIPS Admin{% endblock %}
+{% block page_title %}Customer Orders Management{% endblock %}
+{% block page_subtitle %}Review incoming orders, advance kitchen progression, and manage deliveries{% endblock %}
+
+{% block content %}
+
+<!-- Filters & Search Toolbar -->
+<div style="background: #fff; border: 1px solid var(--admin-border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  
+  <!-- Status Filter Pills -->
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+    <a
+      href="{{ url_for('admin.orders', status='All', search=search_query if search_query else None) }}"
+      class="btn btn-sm {% if current_status == 'All' %}btn-primary{% else %}btn-outline{% endif %}">
+      All Orders
+    </a>
+    {% for st in statuses %}
+      <a
+        href="{{ url_for('admin.orders', status=st, search=search_query if search_query else None) }}"
+        class="btn btn-sm {% if current_status == st %}btn-primary{% else %}btn-outline{% endif %}">
+        {{ st }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- Search Form -->
+  <form action="{{ url_for('admin.orders') }}" method="GET" style="display: flex; gap: 0.5rem;">
+    {% if current_status != 'All' %}
+      <input type="hidden" name="status" value="{{ current_status }}">
+    {% endif %}
+    <input
+      type="text"
+      name="search"
+      class="form-control"
+      placeholder="Search Order # or Phone..."
+      value="{{ search_query }}"
+      style="padding: 0.45rem 0.75rem; font-size: 0.85rem; width: 220px;">
+    <button type="submit" class="btn btn-outline btn-sm">Search</button>
+  </form>
+</div>
+
+<!-- Orders Table Card -->
+<div class="admin-table-card">
+  <div class="admin-card-header">
+    <h3 class="admin-card-title">
+      Orders List
+      <span style="font-size: 0.85rem; color: var(--admin-muted); font-weight: normal;">
+        ({{ orders|length }} orders found)
+      </span>
+    </h3>
+    {% if search_query %}
+      <a href="{{ url_for('admin.orders', status=current_status) }}" style="font-size: 0.85rem; color: var(--secondary);">
+        ✕ Clear Search ("{{ search_query }}")
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Order Number</th>
+          <th>Date &amp; Time</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Delivery Location</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Current Status</th>
+          <th>Update Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if orders|length == 0 %}
+          <tr>
+            <td colspan="10" style="text-align: center; padding: 3rem; color: var(--admin-muted);">
+              No orders found for this criteria.
+            </td>
+          </tr>
+        {% else %}
+          {% for ord in orders %}
+            <tr>
+              <td>
+                <a href="{{ url_for('admin.order_detail', order_id=ord.id) }}" style="font-family: monospace; font-weight: 800; color: var(--primary-hover);">
+                  {{ ord.order_number }}
+                </a>
+              </td>
+              <td style="font-size: 0.85rem; color: var(--admin-muted);">{{ ord.created_at }}</td>
+              <td>
+                <strong>{{ ord.customer_name }}</strong>
+                <div style="font-size: 0.75rem; color: var(--admin-muted);">{{ ord.item_count }} item(s)</div>
+              </td>
+              <td>{{ ord.customer_phone }}</td>
+              <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ ord.customer_address }}">
+                {{ ord.customer_address }}
+              </td>
+              <td><strong class="text-secondary">{{ ord.total_amount | currency }}</strong></td>
+              <td>
+                <div style="font-size: 0.85rem; font-weight: 700;">{{ ord.payment_method or 'Cash' }}</div>
+                <span class="badge {% if ord.payment_status == 'Paid' %}badge-completed{% else %}badge-pending{% endif %}" style="font-size: 0.75rem;">
+                  {{ ord.payment_status or 'Pending' }}
+                </span>
+              </td>
+              <td>
+                <span id="status-badge-{{ ord.id }}" class="badge {{ ord.status | status_badge_class }}">
+                  {{ ord.status }}
+                </span>
+              </td>
+              <td>
+                <select
+                  class="status-select order-status-dropdown"
+                  data-order-id="{{ ord.id }}"
+                  data-original-status="{{ ord.status }}">
+                  {% for st in statuses %}
+                    <option value="{{ st }}" {% if ord.status == st %}selected{% endif %}>{{ st }}</option>
+                  {% endfor %}
+                </select>
+              </td>
+              <td>
+                <a href="{{ url_for('admin.order_detail', order_id=ord.id) }}" class="btn btn-outline btn-sm">
+                  Details
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

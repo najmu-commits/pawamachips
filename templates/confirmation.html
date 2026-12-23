@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Order Successful! - PAWA MACHIPS{% endblock %}
+
+{% block content %}
+
+<div class="container" style="padding: 3rem 1.5rem;">
+  <div class="receipt-card">
+    <div class="receipt-success-icon">✓</div>
+    
+    <span class="badge badge-completed" style="font-size: 0.9rem; padding: 0.4rem 1rem;">ORDER SUCCESSFUL!</span>
+    
+    <h1 style="font-size: 2.2rem; margin: 1rem 0 0.5rem 0;">Thank you for ordering from PAWA MACHIPS!</h1>
+    <p class="text-muted" style="font-size: 1.05rem;">
+      We have received your order and our chefs at Mpapura are preparing your food.
+    </p>
+
+    <div style="margin: 1.5rem 0;">
+      <span style="font-size: 0.9rem; color: var(--text-muted); display: block;">YOUR ORDER NUMBER:</span>
+      <div class="order-number-pill">{{ order.order_number }}</div>
+    </div>
+
+    <!-- SMS Dispatch Alert Banner -->
+    <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; text-align: left;">
+      <span style="font-size: 1.5rem;">📱</span>
+      <div>
+        <strong style="color: #166534; font-size: 0.95rem;">SMS Notification Dispatched!</strong>
+        <p style="color: #15803D; font-size: 0.85rem; margin: 0;">
+          An order confirmation SMS has been sent to <strong>{{ order.customer_phone }}</strong> with tracking instructions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Order Quick Info Grid -->
+    <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; text-align: left; margin: 2rem 0;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; font-size: 0.95rem;">
+        <div>
+          <strong style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Customer Name:</strong>
+          <span>{{ order.customer_name }}</span>
+        </div>
+        <div>
+          <strong style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Phone Number:</strong>
+          <span>{{ order.customer_phone }}</span>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <strong style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Delivery Address:</strong>
+          <span>{{ order.customer_address }}</span>
+        </div>
+        <div>
+          <strong style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Order Status:</strong>
+          <span class="badge {{ order.status | status_badge_class }}" style="margin-top: 0.25rem;">{{ order.status }}</span>
+        </div>
+        <div>
+          <strong style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Payment Details:</strong>
+          <span style="font-weight: 700; color: var(--dark);">{{ order.payment_method or 'Cash' }}</span>
+          <span class="badge {% if order.payment_status == 'Paid' %}badge-completed{% else %}badge-pending{% endif %}" style="margin-left: 0.35rem;">
+            {{ order.payment_status or 'Pending' }}
+          </span>
+          {% if order.transaction_id %}
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+              Ref: <code>{{ order.transaction_id }}</code>
+            </div>
+          {% endif %}
+        </div>
+        {% if order.notes %}
+          <div style="grid-column: 1 / -1;">
+            <strong style="color: var(--text-muted); display: block; font-size: 0.8rem; text-transform: uppercase;">Special Notes:</strong>
+            <em>"{{ order.notes }}"</em>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Itemized Table -->
+      <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.25rem;">
+        <h4 style="margin-bottom: 0.75rem;">Ordered Foods ({{ order['items']|length }} items)</h4>
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <tbody>
+            {% for item in order['items'] %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 0.5rem 0; font-weight: 600;">{{ item.food_name }}</td>
+                <td style="padding: 0.5rem; text-align: center; color: var(--text-muted);">x{{ item.quantity }}</td>
+                <td style="padding: 0.5rem 0; text-align: right; font-weight: 700;">{{ item.subtotal | currency }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 2px dashed var(--border);">
+          <strong style="font-size: 1.15rem;">Total Amount:</strong>
+          <strong style="font-size: 1.35rem; color: var(--secondary);">{{ order.total_amount | currency }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="{{ url_for('main.track', order_number=order.order_number) }}" class="btn btn-primary" style="padding: 0.85rem 1.75rem;">
+         Track Order Live
+      </a>
+      <a href="{{ url_for('main.menu') }}" class="btn btn-outline" style="padding: 0.85rem 1.75rem;">
+        Back to Menu
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

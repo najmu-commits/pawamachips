@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PAWA MACHIPS - Admin Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="admin-body">
+
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="admin-brand">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="PAWA MACHIPS">
+      <span class="admin-badge">Admin</span>
+    </div>
+
+    <nav class="admin-menu">
+      <a href="{{ url_for('admin.dashboard') }}" class="admin-menu-item {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+        <span class="menu-icon"><img src="{{ url_for('static', filename='images/dashboard.webp') }}"></span>
+        <span>Dashboard</span>
+      </a>
+      <a href="{{ url_for('admin.orders') }}" class="admin-menu-item {% if 'orders' in request.endpoint %}active{% endif %}">
+        <span class="menu-icon"><img src="{{ url_for('static', filename='images/package.jpg') }}"></span>
+        <span>Order Management</span>
+      </a>
+      <a href="{{ url_for('admin.foods') }}" class="admin-menu-item {% if request.endpoint == 'admin.foods' %}active{% endif %}">
+        <span class="menu-icon"><img src="{{ url_for('static', filename='images/food.png') }}"></span>
+        <span>Food Management</span>
+      </a>
+      <a href="{{ url_for('admin.sms_logs') }}" class="admin-menu-item {% if request.endpoint == 'admin.sms_logs' %}active{% endif %}">
+        <span class="menu-icon"><img src="{{ url_for('static', filename='images/sms.png') }}"></span>
+        <span>SMS Notifications</span>
+      </a>
+      
+      <div style="border-top: 1px solid #1E293B; margin: 1rem 0;"></div>
+
+      <a href="{{ url_for('main.index') }}" target="_blank" class="admin-menu-item">
+        <span class="menu-icon"><img src="{{ url_for('static', filename='images/internet.jpg') }}"></span>
+        <span>View Live Website</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <div class="admin-user-info">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-name">{{ session.get('admin_username', 'Administrator') }}</div>
+          <div class="admin-role">Manager</div>
+        </div>
+      </div>
+      <a href="{{ url_for('admin.logout') }}" title="Logout" style="color: #fcfcfc; font-size: 1.2rem; text-decoration: none; font-weight: bold; border: 2px solid rgb(253, 8, 8); background-color: #f30c0c;">
+        LOG OUT
+      </a>
+    </div>
+  </aside>
+
+  <!-- Admin Main Content Area -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar-title">
+        <h2>{% block page_title %}Admin Portal{% endblock %}</h2>
+        <p>{% block page_subtitle %}Manage customer orders and restaurant menu items{% endblock %}</p>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span style="font-size: 0.85rem; color: var(--admin-muted); font-weight: 600;">
+          Branch: Dar es Salaam (Ubungo)
+        </span>
+        <a href="{{ url_for('admin.logout') }}" class="btn btn-outline btn-sm" style="color: #EF4444; border-color: #FECACA;">
+          Logout
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

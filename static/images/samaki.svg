@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="fishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="40%" stop-color="#B45309"/>
+      <stop offset="80%" stop-color="#78350F"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="155" r="110" fill="#0284C7" opacity="0.08"/>
+
+  <g filter="url(#shadow)">
+    <!-- Oval Fish Platter -->
+    <ellipse cx="200" cy="160" rx="165" ry="85" fill="#F8FAFC"/>
+    <ellipse cx="200" cy="160" rx="148" ry="72" fill="#E2E8F0"/>
+
+    <!-- The Whole Fried Tilapia Fish Body -->
+    <!-- Tail Fin -->
+    <path d="M70 160 L40 130 L55 160 L40 190 Z" fill="#92400E"/>
+    
+    <!-- Dorsal / Top Fin -->
+    <path d="M140 125 L160 100 L185 105 L210 102 L230 115 L245 125 Z" fill="#78350F"/>
+    <!-- Bottom Fin -->
+    <path d="M150 195 L170 215 L190 210 L210 195 Z" fill="#78350F"/>
+
+    <!-- Main Fish Torso -->
+    <path d="M70 160 C 90 120, 200 110, 280 135 C 320 150, 310 170, 280 185 C 200 210, 90 200, 70 160 Z" fill="url(#fishGrad)"/>
+    
+    <!-- Head and Gill Curve -->
+    <path d="M260 135 C 255 150, 255 170, 260 185" stroke="#451A03" stroke-width="3" fill="none"/>
+    <!-- Fish Eye -->
+    <circle cx="285" cy="150" r="5" fill="#FFFFFF"/>
+    <circle cx="286" cy="150" r="3" fill="#000000"/>
+    <circle cx="287" cy="149" r="1" fill="#FFFFFF"/>
+
+    <!-- Deep Fried Score Cuts across body (Crispy Tilapia style) -->
+    <line x1="120" y1="135" x2="140" y2="185" stroke="#451A03" stroke-width="4" stroke-linecap="round"/>
+    <line x1="155" y1="130" x2="175" y2="190" stroke="#451A03" stroke-width="4" stroke-linecap="round"/>
+    <line x1="190" y1="130" x2="210" y2="190" stroke="#451A03" stroke-width="4" stroke-linecap="round"/>
+    <line x1="225" y1="135" x2="245" y2="185" stroke="#451A03" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Fresh Lemon Wedges & Red Pili-Pili beside fish -->
+    <path d="M120 85 A 18 18 0 0 1 145 105 Z" fill="#EAB308"/>
+    <path d="M250 85 A 18 18 0 0 1 275 105 Z" fill="#84CC16"/>
+
+    <!-- Kachumbari bits -->
+    <circle cx="160" cy="195" r="4" fill="#EF4444"/>
+    <circle cx="175" cy="200" r="3" fill="#22C55E"/>
+    <circle cx="190" cy="195" r="4" fill="#F87171"/>
+    <circle cx="205" cy="198" r="3" fill="#15803D"/>
+  </g>
+</svg>

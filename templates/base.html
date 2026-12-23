@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PAWA MACHIPS - Tastiest Chips &amp; Grill in Town{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <!-- Brand Logo -->
+      <a href="{{ url_for('main.index') }}" class="nav-brand">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="PAWA MACHIPS">
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <nav class="nav-links" id="nav-links">
+        <a href="{{ url_for('main.index') }}" class="nav-link">Home</a>
+        <a href="{{ url_for('main.menu') }}" class="nav-link">Menu</a>
+        <a href="{{ url_for('main.index') }}#about" class="nav-link">About</a>
+        <a href="{{ url_for('main.index') }}#contact" class="nav-link">Contact</a>
+        <a href="{{ url_for('main.track') }}" class="nav-link">Track Order</a>
+      </nav>
+
+      <!-- Actions: Cart & Admin Login -->
+      <div class="nav-actions">
+        <a href="{{ url_for('main.cart') }}" class="cart-nav-btn" title="View Shopping Cart">
+          <span style="font-size: 1.1rem;">🛒</span>
+          <span>Kapu</span>
+          <span class="cart-badge" id="cart-nav-badge" style="display: none;">0</span>
+        </a>
+
+        <a href="{{ url_for('admin.login') }}" class="nav-admin-link" title="Restaurant Admin Portal">
+          <span>ADMIN LOGIN</span>
+          <span style="display: none; @media(min-width:768px){display:inline;}">Admin</span>
+        </a>
+
+        <!-- Mobile Toggle Button -->
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Messages Container -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container" style="margin-top: 1.5rem;">
+        {% for category, message in messages %}
+          <div class="toast toast-{{ category }}" style="position: static; margin-bottom: 0.5rem; width: 100%;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Content Block -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="PAWA MACHIPS" class="footer-logo">
+          <p style="margin-bottom: 1rem; font-size: 0.95rem; color: #CBD5E1;">
+            {{ config.RESTAURANT_TAGLINE }}
+          </p>
+          <p style="font-size: 0.85rem; color: #94A3B8;">
+            Viungo safi, ladha halisi za Kitanzania, na huduma ya ufikishaji wa haraka wa umeme (lightning-fast) kote Mtwara.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Link za haraka</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('main.index') }}">Home</a></li>
+            <li><a href="{{ url_for('main.menu') }}">Food Menu</a></li>
+            <li><a href="{{ url_for('main.cart') }}">Shopping Cart</a></li>
+            <li><a href="{{ url_for('main.checkout') }}">Checkout</a></li>
+            <li><a href="{{ url_for('main.track') }}">Track Your Order</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Vyakula pendwa</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('main.menu') }}?category=Chips+Mayai">Chips Mayai (Zege)</a></li>
+            <li><a href="{{ url_for('main.menu') }}?category=Chips">Chips Kuku Robo</a></li>
+            <li><a href="{{ url_for('main.menu') }}?category=Chicken">Kuku Choma</a></li>
+            <li><a href="{{ url_for('main.menu') }}?category=Beef">Mishkaki ya Ng'ombe</a></li>
+            <li><a href="{{ url_for('main.menu') }}?category=Burgers">PAWA Beef Burger</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Mawasiliano &amp; Mahali</h4>
+          <ul class="footer-links" style="font-size: 0.9rem;">
+            <li style="color: #CBD5E1;"><img src="{{ url_for('static', filename='images/location.jpg') }}" width="20em" height="20em" style="display: inline-block;"> {{ config.LOCATION }}</li>
+            <li style="color: #CBD5E1;"><img src="{{ url_for('static', filename='images/whatsapp.png') }}" width="20em" height="20em" style="display: inline-block;"> {{ config.PHONE_NUMBER }}</li>
+            <li style="color: #CBD5E1;"><img src="{{ url_for('static', filename='images/gmail.webp') }}" width="20em" height="20em" style="display: inline-block;"> {{ config.EMAIL }}</li>
+            <li style="color: #F59E0B; font-weight: 600;"><img src="{{ url_for('static', filename='images/watch.jpg') }}" width="20em" height="20em" style="display: inline-block;"> {{ config.OPENING_HOURS }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong>PAWA MACHIPS</strong>. All rights reserved. MsolidTech Solutions</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

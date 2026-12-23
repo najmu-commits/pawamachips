@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="bunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="pattyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="150" r="100" fill="#F59E0B" opacity="0.12"/>
+
+  <!-- Shadow under burger -->
+  <ellipse cx="200" cy="255" rx="85" ry="15" fill="#000000" opacity="0.45"/>
+
+  <g filter="url(#shadow)">
+    <!-- Bottom Bun -->
+    <path d="M130 220 C 130 245, 270 245, 270 220 Z" fill="url(#bunGrad)"/>
+    <rect x="130" y="215" width="140" height="8" rx="3" fill="#D97706"/>
+
+    <!-- Special Sauce drizzle -->
+    <path d="M135 215 Q 165 220 200 215 T 265 218" stroke="#DC2626" stroke-width="4" fill="none"/>
+
+    <!-- Grilled Beef Patty -->
+    <rect x="120" y="185" width="160" height="30" rx="10" fill="url(#pattyGrad)"/>
+    
+    <!-- Melted Cheese Layer (dripping over patty) -->
+    <path d="M122 185 L278 185 L272 195 L250 205 L230 195 L210 208 L185 195 L160 205 L140 195 L125 200 Z" fill="#FACC15"/>
+
+    <!-- Onion Rings & Pickles -->
+    <rect x="135" y="175" width="130" height="10" rx="4" fill="#E2E8F0" opacity="0.8"/>
+    <rect x="150" y="175" width="40" height="8" rx="3" fill="#15803D"/>
+    <rect x="210" y="175" width="45" height="8" rx="3" fill="#16A34A"/>
+
+    <!-- Ripe Tomato Slices -->
+    <rect x="125" y="160" width="150" height="15" rx="7" fill="#EF4444"/>
+
+    <!-- Crisp Wavy Lettuce -->
+    <path d="M115 155 Q 130 145 145 155 T 175 155 T 205 155 T 235 155 T 265 155 T 285 155 L 285 165 L 115 165 Z" fill="#22C55E"/>
+
+    <!-- Top Brioche Bun -->
+    <path d="M125 150 C 125 85, 275 85, 275 150 Z" fill="url(#bunGrad)"/>
+    <!-- Bun Gloss highlight -->
+    <path d="M145 115 C 160 98, 230 98, 255 115" stroke="#FDE68A" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- White Sesame Seeds on top bun -->
+    <ellipse cx="160" cy="115" rx="3" ry="1.5" fill="#FFFBEB" transform="rotate(-15 160 115)"/>
+    <ellipse cx="185" cy="105" rx="3" ry="1.5" fill="#FFFBEB" transform="rotate(10 185 105)"/>
+    <ellipse cx="215" cy="105" rx="3" ry="1.5" fill="#FFFBEB" transform="rotate(-5 215 105)"/>
+    <ellipse cx="240" cy="115" rx="3" ry="1.5" fill="#FFFBEB" transform="rotate(20 240 115)"/>
+    <ellipse cx="170" cy="130" rx="3" ry="1.5" fill="#FFFBEB" transform="rotate(25 170 130)"/>
+    <ellipse cx="200" cy="120" rx="3" ry="1.5" fill="#FFFBEB" transform="rotate(-10 200 120)"/>
+    <ellipse cx="230" cy="130" rx="3" ry="1.5" fill="#FFFBEB" transform="rotate(15 230 130)"/>
+  </g>
+</svg>

@@ -1,0 +1,136 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Dashboard - PAWA MACHIPS Admin{% endblock %}
+{% block page_title %}Restaurant Dashboard{% endblock %}
+{% block page_subtitle %}Live operations, today's order statistics, and real-time revenue{% endblock %}
+
+{% block content %}
+
+<!-- Key Performance Indicators (KPIs) -->
+<div class="stats-grid">
+  <!-- Today's Orders -->
+  <div class="stat-card">
+    <div class="stat-icon primary"><img src="{{ url_for('static', filename='images/package.jpg') }}"></div>
+    <div class="stat-info">
+      <div class="stat-label">Today's Orders</div>
+      <div class="stat-value">{{ stats.todays_orders }}</div>
+    </div>
+  </div>
+
+  <!-- Pending Orders -->
+  <div class="stat-card">
+    <div class="stat-icon warning"><img src="{{ url_for('static', filename='images/pending.jpg') }}"></div>
+    <div class="stat-info">
+      <div class="stat-label">Pending Orders</div>
+      <div class="stat-value" style="color: var(--secondary);">{{ stats.pending_orders }}</div>
+    </div>
+  </div>
+
+  <!-- Completed Orders -->
+  <div class="stat-card">
+    <div class="stat-icon success"><img src="{{ url_for('static', filename='images/completed.jpg') }}"></div>
+    <div class="stat-info">
+      <div class="stat-label">Completed Orders</div>
+      <div class="stat-value" style="color: var(--success);">{{ stats.completed_orders }}</div>
+    </div>
+  </div>
+
+  <!-- Today's Sales in TSh -->
+  <div class="stat-card">
+    <div class="stat-icon info"><img src="{{ url_for('static', filename='images/cash.jpg') }}"></div>
+    <div class="stat-info">
+      <div class="stat-label">Today's Sales</div>
+      <div class="stat-value" style="font-size: 1.45rem; color: #0284C7;">
+        {{ stats.todays_sales | currency }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Secondary Stats Banner -->
+<div style="background: #fff; border: 1px solid var(--admin-border); border-radius: var(--radius-lg); padding: 1.25rem 1.75rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <strong>Total All-Time Orders:</strong> <span style="font-size: 1.1rem; color: var(--admin-dark); font-weight: 800;">{{ stats.total_orders }}</span>
+    <span style="margin: 0 1rem; color: var(--admin-border);">|</span>
+    <strong>Total All-Time Sales:</strong> <span style="font-size: 1.1rem; color: var(--secondary); font-weight: 800;">{{ stats.total_revenue | currency }}</span>
+  </div>
+  <div>
+    <a href="{{ url_for('admin.orders') }}" class="btn btn-outline btn-sm">View All Orders &rarr;</a>
+    <a href="{{ url_for('admin.foods') }}" class="btn btn-primary btn-sm">+ Manage Menu Foods</a>
+  </div>
+</div>
+
+<!-- Recent Orders Section -->
+<div class="admin-table-card">
+  <div class="admin-card-header">
+    <div>
+      <h3 class="admin-card-title">Recent Customer Orders</h3>
+      <p style="font-size: 0.85rem; color: var(--admin-muted); margin-top: 0.2rem;">Latest orders placed across website</p>
+    </div>
+    <a href="{{ url_for('admin.orders') }}" class="btn btn-outline btn-sm">View All</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Change Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if recent_orders|length == 0 %}
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 3rem; color: var(--admin-muted);">
+              No orders placed yet. Place an order on the customer website to test!
+            </td>
+          </tr>
+        {% else %}
+          {% for ord in recent_orders %}
+            <tr>
+              <td>
+                <strong style="font-family: monospace; font-size: 0.95rem; color: var(--primary-hover);">
+                  {{ ord.order_number }}
+                </strong>
+                <div style="font-size: 0.75rem; color: var(--admin-muted);">{{ ord.created_at }}</div>
+              </td>
+              <td>
+                <strong>{{ ord.customer_name }}</strong>
+                <div style="font-size: 0.8rem; color: var(--admin-muted);">{{ ord.item_count }} item(s)</div>
+              </td>
+              <td>{{ ord.customer_phone }}</td>
+              <td><strong class="text-secondary">{{ ord.total_amount | currency }}</strong></td>
+              <td>
+                <span id="status-badge-{{ ord.id }}" class="badge {{ ord.status | status_badge_class }}">
+                  {{ ord.status }}
+                </span>
+              </td>
+              <td>
+                <select
+                  class="status-select order-status-dropdown"
+                  data-order-id="{{ ord.id }}"
+                  data-original-status="{{ ord.status }}">
+                  {% for st in statuses %}
+                    <option value="{{ st }}" {% if ord.status == st %}selected{% endif %}>{{ st }}</option>
+                  {% endfor %}
+                </select>
+              </td>
+              <td>
+                <a href="{{ url_for('admin.order_detail', order_id=ord.id) }}" class="btn btn-outline btn-sm" title="View Full Details">
+                   Details
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

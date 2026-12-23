@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pawagold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB703" />
+      <stop offset="100%" stop-color="#FB8500" />
+    </linearGradient>
+    <linearGradient id="pawaredd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E63946" />
+      <stop offset="100%" stop-color="#D90429" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Icon Emblem -->
+  <g transform="translate(10, 10)">
+    <!-- Plate / Base circle -->
+    <circle cx="40" cy="40" r="38" fill="url(#pawaredd)" filter="url(#glow)"/>
+    <circle cx="40" cy="40" r="33" fill="#1E293B" />
+    
+    <!-- Fries burst -->
+    <rect x="26" y="15" width="6" height="28" rx="2" fill="url(#pawagold)" transform="rotate(-15 29 29)"/>
+    <rect x="35" y="10" width="7" height="34" rx="2" fill="#FFD166" />
+    <rect x="45" y="14" width="6" height="30" rx="2" fill="url(#pawagold)" transform="rotate(15 48 29)"/>
+    <rect x="20" y="24" width="6" height="22" rx="2" fill="#E76F51" transform="rotate(-30 23 35)"/>
+    <rect x="52" y="22" width="6" height="22" rx="2" fill="#E76F51" transform="rotate(30 55 33)"/>
+    
+    <!-- Fries Pouch -->
+    <path d="M22 36 L58 36 L52 64 L28 64 Z" fill="url(#pawaredd)" />
+    <!-- Mini star/lightning -->
+    <path d="M40 40 L43 48 L37 48 Z" fill="#FFD166" />
+  </g>
+
+  <!-- Typography -->
+  <text x="100" y="48" font-family="'Impact', 'Segoe UI Black', 'Arial Black', sans-serif" font-size="36" font-weight="900" fill="url(#pawagold)" letter-spacing="1">PAWA</text>
+  <text x="212" y="48" font-family="'Impact', 'Segoe UI Black', 'Arial Black', sans-serif" font-size="36" font-weight="900" fill="#FFFFFF" letter-spacing="1">MACHIPS</text>
+  
+  <!-- Subtitle / Tagline -->
+  <rect x="100" y="58" width="280" height="2" fill="url(#pawaredd)" rx="1"/>
+  <text x="102" y="74" font-family="'Segoe UI', Roboto, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#CBD5E1" letter-spacing="2">TASTIEST CHIPS &amp; GRILL IN TOWN</text>
+</svg>

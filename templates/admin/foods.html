@@ -1,0 +1,289 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Food Management - PAWA MACHIPS Admin{% endblock %}
+{% block page_title %}Restaurant Food Management{% endblock %}
+{% block page_subtitle %}Add new delicacies, update prices, descriptions, and toggle item availability{% endblock %}
+
+{% block content %}
+
+<!-- Header Action & Filter Bar -->
+<div style="background: #fff; border: 1px solid var(--admin-border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  
+  <!-- Add Food Button -->
+  <button type="button" id="open-add-food-btn" class="btn btn-primary">
+    ➕ Add New Food Item
+  </button>
+
+  <!-- Category Filter and Search Form -->
+  <form action="{{ url_for('admin.foods') }}" method="GET" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+    <select name="category" class="form-control" style="width: auto; padding: 0.45rem 0.75rem; font-size: 0.85rem;" onchange="this.form.submit()">
+      <option value="All" {% if current_category == 'All' %}selected{% endif %}>All Categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if current_category == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+
+    <input
+      type="text"
+      name="search"
+      class="form-control"
+      placeholder="Search food name..."
+      value="{{ search_query }}"
+      style="width: 180px; padding: 0.45rem 0.75rem; font-size: 0.85rem;">
+    
+    <button type="submit" class="btn btn-outline btn-sm">Filter</button>
+  </form>
+</div>
+
+<!-- Foods Table Card -->
+<div class="admin-table-card">
+  <div class="admin-card-header">
+    <h3 class="admin-card-title">
+      Menu Catalog
+      <span style="font-size: 0.85rem; color: var(--admin-muted); font-weight: normal;">
+        ({{ foods|length }} items)
+      </span>
+    </h3>
+    {% if search_query %}
+      <a href="{{ url_for('admin.foods', category=current_category) }}" style="font-size: 0.85rem; color: var(--secondary);">
+        ✕ Clear Search ("{{ search_query }}")
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Food Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Description</th>
+          <th>Availability</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if foods|length == 0 %}
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 3rem; color: var(--admin-muted);">
+              No food items found matching this filter.
+            </td>
+          </tr>
+        {% else %}
+          {% for food in foods %}
+            <tr>
+              <td>
+                <img
+                  src="{{ url_for('static', filename='images/' + food.image) }}"
+                  alt="{{ food.name }}"
+                  style="width: 50px; height: 40px; border-radius: 6px; object-fit: cover; background: #1E293B;">
+              </td>
+              <td>
+                <strong>{{ food.name }}</strong>
+              </td>
+              <td>
+                <span class="badge badge-pending">{{ food.category }}</span>
+              </td>
+              <td>
+                <strong class="text-secondary">{{ food.price | currency }}</strong>
+              </td>
+              <td style="max-width: 250px; font-size: 0.85rem; color: var(--admin-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ food.description }}">
+                {{ food.description }}
+              </td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <label class="switch">
+                    <input
+                      type="checkbox"
+                      class="food-toggle-switch"
+                      data-food-id="{{ food.id }}"
+                      {% if food.available %}checked{% endif %}>
+                    <span class="slider"></span>
+                  </label>
+                  <span id="avail-label-{{ food.id }}" class="badge {% if food.available %}badge-available{% else %}badge-unavailable{% endif %}">
+                    {% if food.available %}Available{% else %}Unavailable{% endif %}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div style="display: flex; gap: 0.4rem;">
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm edit-food-btn"
+                    data-id="{{ food.id }}"
+                    data-name="{{ food.name }}"
+                    data-price="{{ food.price }}"
+                    data-category="{{ food.category }}"
+                    data-description="{{ food.description }}"
+                    data-image="{{ food.image }}"
+                    data-available="{{ food.available }}"
+                    title="Edit Food">
+                    ✏️ Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm delete-food-btn"
+                    data-food-id="{{ food.id }}"
+                    data-food-name="{{ food.name }}"
+                    style="color: #EF4444; border-color: #FECACA;"
+                    title="Delete Food">
+                    🗑️
+                  </button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ================= MODAL: ADD FOOD ================= -->
+<div class="modal-overlay" id="modal-add-food">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">Add New Food Item</h3>
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <form id="form-add-food">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="add_food_name">Food Name <span class="required">*</span></label>
+          <input type="text" id="add_food_name" class="form-control" placeholder="e.g. Chips Zege Mishkaki" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="add_food_price">Price in TSh <span class="required">*</span></label>
+            <input type="number" id="add_food_price" class="form-control" placeholder="e.g. 5000" min="100" step="100" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="add_food_category">Category <span class="required">*</span></label>
+            <select id="add_food_category" class="form-control" required>
+              <option value="Chips">Chips</option>
+              <option value="Chips Mayai">Chips Mayai</option>
+              <option value="Chicken">Chicken</option>
+              <option value="Beef">Beef</option>
+              <option value="Fish">Fish</option>
+              <option value="Burgers">Burgers</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Other meals">Other meals</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="add_food_desc">Description</label>
+          <textarea id="add_food_desc" class="form-control" rows="3" placeholder="Describe the ingredients, cooking style, taste..."></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="add_food_image">Image Filename</label>
+            <input list="image_presets" id="add_food_image" class="form-control" placeholder="e.g. chips.jpg, zege.png">
+            <datalist id="image_presets">
+              <option value="chips_kavu.svg">Chips Kavu (Fries)</option>
+              <option value="chips_mayai.svg">Chips Mayai (Zege)</option>
+              <option value="chips_kuku.svg">Chips Kuku Platter</option>
+              <option value="kuku_choma.svg">Kuku Choma (Grilled)</option>
+              <option value="mishkaki.svg">Mishkaki ya Ng'ombe</option>
+              <option value="samaki.svg">Samaki Tilapia</option>
+              <option value="burger.svg">Burger</option>
+              <option value="soda.svg">Soda Baridi</option>
+              <option value="juice.svg">Fresh Juice</option>
+              <option value="water.svg">Maji ya Kunywa</option>
+              <option value="kachumbari.svg">Kachumbari Side</option>
+              <option value="default_food.svg">Default Cloche</option>
+            </datalist>
+            <small style="color: var(--admin-muted); font-size: 0.75rem;">Place your file in <code>static/images/</code></small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="add_food_available">Status</label>
+            <select id="add_food_available" class="form-control">
+              <option value="1">Available (In Stock)</option>
+              <option value="0">Unavailable</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Save Food Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= MODAL: EDIT FOOD ================= -->
+<div class="modal-overlay" id="modal-edit-food">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">Edit Food Item</h3>
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <form id="form-edit-food">
+      <input type="hidden" id="edit_food_id">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="edit_food_name">Food Name <span class="required">*</span></label>
+          <input type="text" id="edit_food_name" class="form-control" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="edit_food_price">Price in TSh <span class="required">*</span></label>
+            <input type="number" id="edit_food_price" class="form-control" min="100" step="100" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit_food_category">Category <span class="required">*</span></label>
+            <select id="edit_food_category" class="form-control" required>
+              <option value="Chips">Chips</option>
+              <option value="Chips Mayai">Chips Mayai</option>
+              <option value="Chicken">Chicken</option>
+              <option value="Beef">Beef</option>
+              <option value="Fish">Fish</option>
+              <option value="Burgers">Burgers</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Other meals">Other meals</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit_food_desc">Description</label>
+          <textarea id="edit_food_desc" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="edit_food_image">Image Filename</label>
+            <input list="image_presets" id="edit_food_image" class="form-control" placeholder="e.g. chips.jpg, zege.png">
+            <small style="color: var(--admin-muted); font-size: 0.75rem;">Place your file in <code>static/images/</code></small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="edit_food_available">Status</label>
+            <select id="edit_food_available" class="form-control">
+              <option value="1">Available</option>
+              <option value="0">Unavailable</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Update Food</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - PAWA MACHIPS{% endblock %}
+
+{% block content %}
+
+<div class="container" style="padding: 2.5rem 1.5rem;">
+  <div style="margin-bottom: 2rem;">
+    <span class="badge badge-pending" style="margin-bottom: 0.5rem;">Shopping Cart Yako</span>
+    <h1 style="font-size: 2.2rem;">Shopping Cart Yako</h1>
+    <p class="text-muted">Angalia vitu ulivyochagua kabla ya kuendelea na malipo ya huduma ya usafirishaji.</p>
+  </div>
+
+  <div class="cart-layout">
+    <!-- Dynamic Cart Content (Rendered by cart.js) -->
+    <div id="cart-page-content">
+      <div style="text-align: center; padding: 4rem 0;">
+        <p class="text-muted">Loading your cart items...</p>
+      </div>
+    </div>
+
+    <!-- Order Summary Box -->
+    <div class="summary-box" id="cart-summary-box" style="display: none;">
+      <h3 style="font-size: 1.3rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+        Muhtasari wa Oda
+      </h3>
+
+      <div class="summary-row">
+        <span>Kiasi:</span>
+        <strong id="summary-subtotal">TSh 0</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Usafiri bure (Mpapura):</span>
+        <span style="color: var(--success); font-weight: 700;">FREE (Promo)</span>
+      </div>
+
+      <div class="summary-row total">
+        <span>Jumla ya Malipo:</span>
+        <span class="text-secondary" id="summary-total">TSh 0</span>
+      </div>
+
+      <div style="margin: 1.5rem 0 1rem 0;">
+        <a href="{{ url_for('main.checkout') }}" class="btn btn-secondary btn-block" style="padding: 0.9rem; font-size: 1.05rem;">
+          Endelea na Malipo &rarr;
+        </a>
+      </div>
+
+      <div style="text-align: center;">
+        <p style="font-size: 0.8rem; color: var(--text-muted);">
+           Salama &amp; Oda iliyothibitishwa moja kwa moja kutoka jikoni kwa PAWA MACHIPS. Lipa ukipokea au kwa simu.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

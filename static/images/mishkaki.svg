@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="beefGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="50%" stop-color="#451A03"/>
+      <stop offset="100%" stop-color="#291002"/>
+    </linearGradient>
+    <linearGradient id="skewerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="155" r="110" fill="#DC2626" opacity="0.1"/>
+
+  <g filter="url(#shadow)">
+    <!-- Serving Platter -->
+    <ellipse cx="200" cy="165" rx="160" ry="85" fill="#334155"/>
+    <ellipse cx="200" cy="165" rx="145" ry="72" fill="#1E293B"/>
+
+    <!-- Skewer 1 (Top) -->
+    <g transform="rotate(-15 200 120)">
+      <line x1="70" y1="120" x2="330" y2="120" stroke="url(#skewerGrad)" stroke-width="4" stroke-linecap="round"/>
+      <!-- Beef Cubes -->
+      <rect x="110" y="105" width="32" height="30" rx="6" fill="url(#beefGrad)"/>
+      <rect x="150" y="106" width="10" height="28" rx="2" fill="#15803D"/><!-- green bell pepper -->
+      <rect x="168" y="104" width="34" height="32" rx="7" fill="url(#beefGrad)"/>
+      <rect x="210" y="107" width="10" height="26" rx="2" fill="#EF4444"/><!-- red onion/pepper -->
+      <rect x="228" y="104" width="35" height="32" rx="6" fill="url(#beefGrad)"/>
+      <rect x="270" y="106" width="32" height="28" rx="6" fill="url(#beefGrad)"/>
+      <!-- Char marks -->
+      <line x1="120" y1="108" x2="135" y2="132" stroke="#000" stroke-width="3"/>
+      <line x1="180" y1="108" x2="195" y2="132" stroke="#000" stroke-width="3"/>
+      <line x1="240" y1="108" x2="255" y2="132" stroke="#000" stroke-width="3"/>
+    </g>
+
+    <!-- Skewer 2 (Middle) -->
+    <g transform="rotate(2 200 160)">
+      <line x1="60" y1="160" x2="340" y2="160" stroke="url(#skewerGrad)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="100" y="145" width="35" height="30" rx="6" fill="url(#beefGrad)"/>
+      <rect x="142" y="146" width="10" height="28" rx="2" fill="#EAB308"/><!-- onion -->
+      <rect x="160" y="144" width="36" height="32" rx="7" fill="url(#beefGrad)"/>
+      <rect x="204" y="147" width="10" height="26" rx="2" fill="#15803D"/><!-- pepper -->
+      <rect x="222" y="144" width="35" height="32" rx="6" fill="url(#beefGrad)"/>
+      <rect x="265" y="146" width="34" height="28" rx="6" fill="url(#beefGrad)"/>
+      <line x1="110" y1="148" x2="125" y2="172" stroke="#000" stroke-width="3"/>
+      <line x1="170" y1="148" x2="185" y2="172" stroke="#000" stroke-width="3"/>
+      <line x1="235" y1="148" x2="250" y2="172" stroke="#000" stroke-width="3"/>
+    </g>
+
+    <!-- Skewer 3 (Bottom) -->
+    <g transform="rotate(18 200 190)">
+      <line x1="70" y1="190" x2="330" y2="190" stroke="url(#skewerGrad)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="115" y="175" width="32" height="30" rx="6" fill="url(#beefGrad)"/>
+      <rect x="155" y="176" width="10" height="28" rx="2" fill="#15803D"/>
+      <rect x="173" y="174" width="34" height="32" rx="7" fill="url(#beefGrad)"/>
+      <rect x="215" y="177" width="10" height="26" rx="2" fill="#EF4444"/>
+      <rect x="233" y="174" width="34" height="32" rx="6" fill="url(#beefGrad)"/>
+      <rect x="275" y="176" width="30" height="28" rx="6" fill="url(#beefGrad)"/>
+      <line x1="125" y1="178" x2="140" y2="202" stroke="#000" stroke-width="3"/>
+      <line x1="185" y1="178" x2="200" y2="202" stroke="#000" stroke-width="3"/>
+    </g>
+
+    <!-- Garnish: Lemon wedge & herbs on side -->
+    <path d="M120 85 A 16 16 0 0 1 145 100 Z" fill="#EAB308"/>
+    <circle cx="105" cy="95" r="4" fill="#22C55E"/>
+    <circle cx="95" cy="100" r="3" fill="#16A34A"/>
+  </g>
+</svg>

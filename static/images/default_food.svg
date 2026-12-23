@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="domeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="16" fill="url(#bgGrad)"/>
+  <circle cx="200" cy="150" r="100" fill="#F59E0B" opacity="0.1"/>
+  <ellipse cx="200" cy="255" rx="85" ry="14" fill="#000000" opacity="0.4"/>
+
+  <g filter="url(#shadow)">
+    <!-- Cloche Base Plate -->
+    <ellipse cx="200" cy="210" rx="130" ry="25" fill="#E2E8F0"/>
+    <ellipse cx="200" cy="210" rx="115" ry="18" fill="#CBD5E1"/>
+
+    <!-- Cloche Serving Dome -->
+    <path d="M105 205 C 105 105, 295 105, 295 205 Z" fill="url(#domeGrad)"/>
+    <!-- Dome Highlight -->
+    <path d="M130 180 C 135 125, 230 115, 270 145" stroke="#FEF08A" stroke-width="4" fill="none" opacity="0.5" stroke-linecap="round"/>
+
+    <!-- Handle Ring / Ball on top -->
+    <circle cx="200" cy="95" r="14" fill="#FEF08A"/>
+    <circle cx="200" cy="95" r="8" fill="#B45309"/>
+
+    <!-- Steam Aromas Rising -->
+    <path d="M175 75 Q 165 55 180 40" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+    <path d="M200 65 Q 210 45 195 30" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <path d="M225 75 Q 235 55 220 40" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+  </g>
+</svg>
