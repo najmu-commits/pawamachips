@@ -40,7 +40,15 @@ class Config:
     BEEM_SENDER_ID = os.environ.get("BEEM_SENDER_ID", "PAWACHIPS")
 
     # Local SQLite fallback for testing or offline development
-    DATABASE_PATH = os.path.join(BASE_DIR, "instance", "database.db")
+    # Database storage directory
+    if os.environ.get("VERCEL"):
+        RUNTIME_DIR = "/tmp/pawamachips"
+    else:
+        RUNTIME_DIR = BASE_DIR
+    
+    DATABASE_PATH = os.path.join(
+        RUNTIME_DIR, "instance", "database.db"
+    )
 
     # Restaurant Branding & Defaults
     RESTAURANT_NAME = "PAWA MACHIPS"
