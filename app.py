@@ -11,8 +11,19 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
 
     # Ensure required directories exist
-    os.makedirs(os.path.join(app.root_path, "instance"), exist_ok=True)
-    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+   if os.environ.get("VERCEL"):
+    BASE_DIR = "/tmp/pawamachips"
+else:
+    BASE_DIR = app.root_path
+
+INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
+
+os.makedirs(INSTANCE_DIR, exist_ok=True)
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+app.instance_path = INSTANCE_DIR
+app.config["UPLOAD_FOLDER"] = UPLOAD_DIR
 
     # Register database teardown
     app.teardown_appcontext(close_db)
